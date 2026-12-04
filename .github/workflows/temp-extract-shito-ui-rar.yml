@@ -30,8 +30,9 @@ jobs:
           set -euo pipefail
           ARCHIVE="SHITO_GEN2_UI_Prototype_03_v3_FINAL.rar"
           test -f "$ARCHIVE"
+          rm -rf extracted
           mkdir -p extracted
-          unar -force -o extracted "$ARCHIVE"
+          unar -o extracted "$ARCHIVE"
           echo "Extracted files:"
           find extracted -type f -printf '%p (%s bytes)\n' | sort
           test "$(find extracted -type f | wc -l)" -gt 0
