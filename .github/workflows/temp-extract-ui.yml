@@ -1,0 +1,36 @@
+name: TEMP - Extract SHITO GEN2 UI Archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/temp-extract-ui.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install archive extractor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Extract UI archive
+        shell: bash
+        run: |
+          mkdir -p extracted
+          7z x "SHITO_GEN2_UI_Prototype_03_v3_FINAL.rar" -oextracted -y >/dev/null
+          test -n "$(find extracted -type f -iname 'index.html' -print -quit)"
+
+      - name: Upload extracted project
+        uses: actions/upload-artifact@v4
+        with:
+          name: shito-gen2-ui-extracted
+          path: extracted/
+          retention-days: 1
+          if-no-files-found: error
